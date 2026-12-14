@@ -20,7 +20,7 @@ export const withConfig: ConfigPlugin<{
     },
   );
 
-  if (!configIndex) {
+  if (configIndex === null) {
     config.extra = {
       ...config.extra,
       eas: {
@@ -44,7 +44,8 @@ export const withConfig: ConfigPlugin<{
         },
       },
     };
-    configIndex = 0;
+    configIndex =
+      config.extra.eas.build.experimental.ios.appExtensions.length - 1;
   }
 
   if (configIndex !== null && config.extra) {
